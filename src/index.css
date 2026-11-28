@@ -1,0 +1,474 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-display: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   NEUMORPHISM + LIQUID GLASS DUAL-THEME TOKENS
+   ========================================================================== */
+:root {
+  --bg-canvas: #E9E5DD;
+  --ink: #22211E;
+  --ink-muted: #5F5B53;
+  --border-hairline: rgba(34, 33, 30, 0.09);
+  --amber: #F5A623;
+  --amber-light: #FBD06A;
+  --pin-orange: #F59E0B;
+  --pin-violet: #7C6CF2;
+
+  /* Liquid Glass Surfaces (Light) */
+  --lg-surface: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.78) 0%,
+    rgba(244, 240, 232, 0.64) 52%,
+    rgba(237, 231, 221, 0.74) 100%
+  );
+  --lg-surface-strong: linear-gradient(
+    145deg,
+    rgba(255, 253, 250, 0.88) 0%,
+    rgba(244, 240, 233, 0.82) 100%
+  );
+  --lg-chip: linear-gradient(
+    145deg,
+    rgba(255, 244, 224, 0.82) 0%,
+    rgba(248, 229, 196, 0.72) 100%
+  );
+  --lg-inset-bg: rgba(226, 220, 210, 0.62);
+  --lg-border: rgba(255, 255, 255, 0.62);
+  --lg-border-subtle: rgba(34, 33, 30, 0.08);
+
+  /* Neumorphic Dual Shadows + Specular Liquid Rim (Light) */
+  --neu-shadow:
+    10px 10px 24px rgba(126, 116, 100, 0.24),
+    -8px -8px 20px rgba(255, 255, 255, 0.72),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.86),
+    inset 1px 0 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(120, 110, 94, 0.12);
+
+  --neu-shadow-hero:
+    0 16px 36px rgba(16, 22, 28, 0.2),
+    0 2px 8px rgba(16, 22, 28, 0.1),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 1px 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1.5px 2px rgba(122, 112, 95, 0.18);
+
+  --neu-shadow-sm:
+    5px 5px 12px rgba(126, 116, 100, 0.22),
+    -4px -4px 10px rgba(255, 255, 255, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+
+  --neu-inset-shadow:
+    inset 4px 4px 10px rgba(145, 134, 117, 0.28),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.78),
+    0 1px 0 rgba(255, 255, 255, 0.5);
+
+  --neu-btn-hover:
+    7px 7px 16px rgba(126, 116, 100, 0.28),
+    -5px -5px 12px rgba(255, 255, 255, 0.84),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+
+  --neu-btn-active:
+    inset 3px 3px 7px rgba(135, 124, 108, 0.32),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.72);
+
+  --neu-amber-shadow:
+    4px 6px 16px rgba(217, 146, 24, 0.32),
+    -3px -3px 10px rgba(255, 255, 255, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+
+  --neu-primary-shadow:
+    5px 7px 16px rgba(28, 27, 24, 0.28),
+    -3px -3px 10px rgba(255, 255, 255, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+html.dark {
+  --bg-canvas: #111215;
+  --ink: #F3F0E9;
+  --ink-muted: #A9A49A;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+
+  /* Liquid Glass Surfaces (Dark Smoked Crystal) */
+  --lg-surface: linear-gradient(
+    145deg,
+    rgba(38, 40, 46, 0.68) 0%,
+    rgba(22, 23, 27, 0.62) 55%,
+    rgba(18, 19, 23, 0.74) 100%
+  );
+  --lg-surface-strong: linear-gradient(
+    145deg,
+    rgba(36, 38, 44, 0.86) 0%,
+    rgba(20, 21, 25, 0.84) 100%
+  );
+  --lg-chip: linear-gradient(
+    145deg,
+    rgba(72, 59, 38, 0.76) 0%,
+    rgba(46, 39, 27, 0.72) 100%
+  );
+  --lg-inset-bg: rgba(13, 14, 17, 0.62);
+  --lg-border: rgba(255, 255, 255, 0.14);
+  --lg-border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Neumorphic Dual Shadows + Moonlight Specular Rim (Dark) */
+  --neu-shadow:
+    10px 12px 26px rgba(0, 0, 0, 0.56),
+    -6px -6px 18px rgba(255, 255, 255, 0.045),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.16),
+    inset 1px 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+
+  --neu-shadow-hero:
+    0 18px 42px rgba(0, 0, 0, 0.52),
+    0 2px 10px rgba(0, 0, 0, 0.34),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.19),
+    inset 1px 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.5);
+
+  --neu-shadow-sm:
+    5px 6px 14px rgba(0, 0, 0, 0.52),
+    -3px -3px 10px rgba(255, 255, 255, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+  --neu-inset-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.64),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --neu-btn-hover:
+    7px 8px 18px rgba(0, 0, 0, 0.6),
+    -4px -4px 12px rgba(255, 255, 255, 0.07),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.22);
+
+  --neu-btn-active:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.7),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.06);
+
+  --neu-amber-shadow:
+    4px 6px 18px rgba(246, 183, 51, 0.28),
+    -2px -2px 8px rgba(255, 255, 255, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+
+  --neu-primary-shadow:
+    4px 6px 18px rgba(246, 183, 51, 0.3),
+    -2px -2px 8px rgba(255, 255, 255, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--bg-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   NEUMORPHIC + LIQUID GLASS SURFACE PRIMITIVES
+   ========================================================================== */
+
+/* Primary Liquid-Glass + Neumorphic Card (Sub-pages & Workspace) */
+.neu-glass {
+  background: var(--lg-surface);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--neu-shadow);
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hero Floating Liquid Glass (Higher specular contrast over live video/photo) */
+.neu-glass-hero {
+  background: var(--lg-surface);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--neu-shadow-hero);
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Higher opacity liquid glass for popovers, modals, and dropdowns */
+.neu-glass-popover {
+  background: var(--lg-surface-strong);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--neu-shadow-hero);
+}
+
+/* Refractive specular liquid-glass edge sheen for deep-dive cards */
+.neu-glass-sheen {
+  position: relative;
+}
+
+.neu-glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  opacity: 0.7;
+}
+
+html.dark .neu-glass-sheen::before {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 30%,
+    transparent 55%,
+    rgba(246, 183, 51, 0.06) 100%
+  );
+  opacity: 0.85;
+}
+
+.neu-drag-over {
+  outline: 2px dashed rgba(245, 158, 11, 0.85);
+  outline-offset: 2px;
+}
+
+/* Backward-compatible alias so any glass-surface usage gets liquid glass */
+.glass-surface {
+  background: var(--lg-surface);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--neu-shadow);
+}
+
+/* Tactile Neumorphic Recessed / Debossed Well */
+.neu-inset,
+.inner-panel {
+  background: var(--lg-inset-bg);
+  border: 1px solid var(--lg-border-subtle);
+  box-shadow: var(--neu-inset-shadow);
+}
+
+/* Recessed Form Input & Select */
+.neu-input {
+  background: var(--lg-inset-bg);
+  color: var(--ink);
+  border: 1px solid var(--lg-border-subtle);
+  box-shadow: var(--neu-inset-shadow);
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.neu-input:focus {
+  outline: none;
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow:
+    var(--neu-inset-shadow),
+    0 0 0 3px rgba(246, 183, 51, 0.22);
+}
+
+/* Tactile Extruded Liquid-Glass Button */
+.neu-btn {
+  background: var(--lg-surface-strong);
+  color: var(--ink);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--neu-shadow-sm);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms ease;
+}
+
+.neu-btn:hover:not(:disabled) {
+  box-shadow: var(--neu-btn-hover);
+  transform: translateY(-1px);
+}
+
+.neu-btn:active:not(:disabled) {
+  box-shadow: var(--neu-btn-active);
+  transform: translateY(0.5px);
+}
+
+/* Primary High-Contrast Tactile Action Button */
+.neu-btn-primary {
+  background: linear-gradient(145deg, #373531 0%, #23221F 100%);
+  color: #F6F2EA;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--neu-primary-shadow);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms ease;
+}
+
+html.dark .neu-btn-primary {
+  background: linear-gradient(145deg, #FDE08D 0%, #F5B83D 100%);
+  color: #1F1E1B;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.neu-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.neu-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+  filter: brightness(0.96);
+}
+
+/* Warm Liquid-Amber Highlight Button / Active Tab */
+.neu-btn-amber {
+  background: linear-gradient(145deg, #FDE08D 0%, #F5B83D 100%);
+  color: #23221E;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--neu-amber-shadow);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms ease;
+}
+
+.neu-btn-amber:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.neu-btn-amber:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+/* Liquid Peach-Amber Hero Chip */
+.neu-chip {
+  background: var(--lg-chip);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--neu-shadow-hero);
+  color: var(--ink);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-text-shadow {
+  text-shadow: 0 3px 22px rgba(14, 19, 25, 0.45), 0 1px 4px rgba(14, 19, 25, 0.35);
+}
+
+.play-btn-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+}
+
+.play-btn-hover:hover {
+  transform: scale(1.08);
+}
+
+/* Entrance fade-up animation (compositor-only, zero clipping) */
+@keyframes neuFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.neu-enter {
+  animation: neuFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-enter {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly where horizontal nav scrolls on tiny screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   REACT FLOW CONTROLS & MINIMAP — NEUMORPHIC LIQUID GLASS
+   ========================================================================== */
+.react-flow__controls {
+  box-shadow: var(--neu-shadow-sm);
+  border: 1px solid var(--lg-border);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.react-flow__controls-button {
+  background: rgba(248, 245, 239, 0.8);
+  border-bottom: 1px solid rgba(34, 33, 30, 0.08);
+  color: #22211E;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(251, 208, 106, 0.45);
+  color: #181715;
+}
+
+.react-flow__minimap {
+  border: 1px solid var(--lg-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(244, 240, 233, 0.78);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--neu-shadow-sm);
+}
+
+.dark .react-flow__controls-button {
+  background: rgba(28, 30, 35, 0.84);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  color: #E5E1D8;
+  fill: currentColor;
+}
+
+.dark .react-flow__controls-button:hover {
+  background: rgba(246, 183, 51, 0.24);
+  color: #F5F2EB;
+}
+
+.dark .react-flow__minimap {
+  background: rgba(22, 24, 28, 0.82);
+}
+
+.react-flow__attribution {
+  display: none;
+}

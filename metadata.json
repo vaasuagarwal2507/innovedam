@@ -1,0 +1,6 @@
+{
+  "name": "RippleAI — Decision Impact & Action Platform",
+  "description": "Intelligent decision-impact analysis platform that traverses organizational task dependencies, visualizes cascading ripple effects, redacts confidential context by role, and orchestrates targeted stakeholder actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated RippleAI workspace user profile synced on Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified Google account email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Optional Google profile photo URL."
+        },
+        "team": {
+          "type": "string",
+          "enum": [
+            "Product",
+            "Engineering",
+            "Marketing",
+            "Sales",
+            "Support",
+            "QA",
+            "Finance",
+            "Operations",
+            "Security",
+            "Legal"
+          ],
+          "description": "Assigned RippleAI department."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "User job title."
+        },
+        "accessLevel": {
+          "type": "string",
+          "enum": ["admin", "manager", "member"],
+          "description": "Access tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest sign-in or profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "team", "role", "accessLevel", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated RippleAI user profiles keyed by Firebase Auth UID."
+    }
+  }
+}

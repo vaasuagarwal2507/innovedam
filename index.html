@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RippleAI — One Decision. See Every Ripple.</title>
+    <meta
+      name="description"
+      content="Intelligent decision-impact platform that traverses task dependencies, identifies directly and indirectly affected stakeholders, and orchestrates targeted action notifications."
+    />
+    <meta property="og:title" content="RippleAI — Decision Impact & Action Platform" />
+    <meta
+      property="og:description"
+      content="Analyze organizational decisions, map cascading dependency ripples, enforce role-based confidentiality, and track stakeholder actions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rippleai-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F4F0E9] dark:bg-[#141311] text-[#2E2D2A] dark:text-[#F5F2EB] antialiased selection:bg-[#FBD06A]/50 selection:text-[#2E2D2A] dark:selection:bg-[#F6B733]/30 dark:selection:text-[#F5F2EB]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
